@@ -298,18 +298,17 @@ int autostart_get(void) {
     return ok;
 }
 
-/* ---------- storage: an INI file in %APPDATA%\Larksong Classic (or next to the program) ---------- */
+/* ---------- storage: an INI file in %APPDATA%\DawnHawk Classic (or next to the program) ---------- */
 
 static char g_ini[MAX_PATH];
 
 void store_init(void) {
-    char dir[MAX_PATH], old[MAX_PATH];
+    char dir[MAX_PATH], base[MAX_PATH], old[MAX_PATH];
     DWORD n = GetEnvironmentVariableA("APPDATA", dir, MAX_PATH);
-    old[0] = 0;
-    if (n > 0 && n < MAX_PATH - 40) {
-        str_copy(old, dir, MAX_PATH);
-        str_cat(old, "\\Daybreak Classic\\daybreak.ini", MAX_PATH);
-        str_cat(dir, "\\Larksong Classic", MAX_PATH);
+    int profiles = n > 0 && n < MAX_PATH - 40;
+    if (profiles) {
+        str_copy(base, dir, MAX_PATH);
+        str_cat(dir, "\\DawnHawk Classic", MAX_PATH);
         CreateDirectoryA(dir, NULL);
     } else {
         /* Windows 95/98 without user profiles: keep settings beside the program. */
@@ -317,13 +316,31 @@ void store_init(void) {
         GetModuleFileNameA(NULL, dir, MAX_PATH);
         for (i = str_len(dir) - 1; i > 0 && dir[i] != '\\'; i--) {}
         dir[i] = 0;
-        str_copy(old, dir, MAX_PATH);
-        str_cat(old, "\\daybreak.ini", MAX_PATH);
+        str_copy(base, dir, MAX_PATH);
     }
     str_copy(g_ini, dir, MAX_PATH);
-    str_cat(g_ini, "\\larksong.ini", MAX_PATH);
-    /* Larksong Classic used to be called Daybreak Classic: bring its alarms and settings over once. */
-    if (!file_exists(g_ini) && old[0] && file_exists(old)) CopyFileA(old, g_ini, TRUE);
+    str_cat(g_ini, "\\dawnhawk.ini", MAX_PATH);
+    if (file_exists(g_ini)) return;
+    /* DawnHawk Classic used to be Larksong Classic, and before that Daybreak Classic:
+       bring the newest of their settings over once. */
+    str_copy(old, base, MAX_PATH);
+    str_cat(old, profiles ? "\\Larksong Classic\\larksong.ini" : "\\larksong.ini", MAX_PATH);
+    if (!file_exists(old)) {
+        str_copy(old, base, MAX_PATH);
+        str_cat(old, profiles ? "\\Daybreak Classic\\daybreak.ini" : "\\daybreak.ini", MAX_PATH);
+    }
+    if (file_exists(old)) CopyFileA(old, g_ini, TRUE);
+    {
+        /* If Larksong Classic started with Windows, DawnHawk Classic does now instead. */
+        HKEY k;
+        DWORD type, size = 0;
+        if (RegOpenKeyExA(HKEY_CURRENT_USER, RUN_KEY, 0, KEY_QUERY_VALUE | KEY_SET_VALUE, &k) == ERROR_SUCCESS) {
+            int was = RegQueryValueExA(k, "Larksong Classic", NULL, &type, NULL, &size) == ERROR_SUCCESS;
+            if (was) RegDeleteValueA(k, "Larksong Classic");
+            RegCloseKey(k);
+            if (was) autostart_set(1);
+        }
+    }
 }
 
 static int ini_int(const char *sec, const char *key, int def) {

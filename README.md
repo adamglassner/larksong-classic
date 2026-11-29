@@ -1,10 +1,10 @@
-# Larksong Classic
+# DawnHawk Classic
 
-(Larksong Classic used to be called Daybreak Classic. It picks up your old alarms and settings automatically.)
+(DawnHawk Classic used to be called Larksong Classic, and before that Daybreak Classic. It picks up your old alarms and settings automatically.)
 
-The [Larksong](https://github.com/adamglassner/larksong) alarm clock for older Windows: one small `Larksong.exe` that runs on **Windows 95, 98, Me, 2000, XP, Vista, 7, 8, 8.1, 10 and 11**.
+The [DawnHawk](https://github.com/adamglassner/dawnhawk) alarm clock for older Windows: one small `DawnHawk.exe` that runs on **Windows 95, 98, Me, 2000, XP, Vista, 7, 8, 8.1, 10 and 11**.
 
-Download it from [Releases](https://github.com/adamglassner/larksong-classic/releases). No installer: copy `Larksong.exe` anywhere and run it.
+Download it from [Releases](https://github.com/adamglassner/dawnhawk-classic/releases). No installer: copy `DawnHawk.exe` anywhere and run it.
 
 ## Features
 
@@ -13,8 +13,8 @@ Download it from [Releases](https://github.com/adamglassner/larksong-classic/rel
 - Up before your alarm? Dismiss its next ring from the Alarms page or the tray icon
 - Bedtime reminder with an optional matching wake-up alarm
 - Stopwatch with laps, and a timer
-- Themes: Classic, Dark, Terminal, Clock radio (LED digits) and Retro (flip clock), plus Larksong, Dawn and Dusk
-- Back up and restore alarms to a `.json` file that regular Larksong can also read
+- Themes: Classic, Dark, Terminal, Clock radio (LED digits) and Retro (flip clock), plus DawnHawk, Dawn and Dusk
+- Back up and restore alarms to a `.json` file that regular DawnHawk can also read
 - Runs in the notification area; can start with Windows
 - On Windows 7 and later: weather (Open-Meteo) and update checks
 
@@ -27,7 +27,7 @@ Download it from [Releases](https://github.com/adamglassner/larksong-classic/rel
 
 ## Building
 
-With the MinGW-w64 32-bit toolchain (`gcc-mingw-w64-i686`): `./build.sh` → `build/Larksong.exe`.
+With the MinGW-w64 32-bit toolchain (`gcc-mingw-w64-i686`): `./build.sh` → `build/DawnHawk.exe`.
 
 Change the version in `VERSION`; every push to `main` builds and publishes a `classic-vX.Y.Z` release.
 
